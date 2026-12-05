@@ -5,6 +5,12 @@ export  default class loginPage{
         this.page = page;
     }
 
+    async loginValidUser(emailAddress: string ,loginPassword: string ){
+        await this.enterEmailAddress(emailAddress);
+        await this.enterPassword(loginPassword);
+        await this.loginButton();
+    }
+
     async enterEmailAddress(email: string){
         await this.page.locator('#input-email').fill(email)
     }
@@ -14,6 +20,9 @@ export  default class loginPage{
     }
 
     async loginButton(){
-        await this.page.getByRole("button",{name: 'Login'}).click();
+        await Promise.all([
+            this.page.waitForLoadState(),
+            this.page.getByRole("button",{name: 'Login'}).click()
+        ])
     }
 }

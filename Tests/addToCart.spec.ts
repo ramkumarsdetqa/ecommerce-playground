@@ -18,6 +18,6 @@ test("Tc_01. Register Page", async({page,baseURL}) => {
     await register.enterEmailAddress(emailAddress);
     await register.enterPassword(loginPassword);
     await register.agreeTermsAndCondition();
-    expect(register.agreeCheckBox).toBeChecked();
+    await expect(register.agreeCheckBox).toBeChecked();
     await register.clickToContinue();
 })

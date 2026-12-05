@@ -32,7 +32,7 @@ export default class RegisterPage{
 
     async clickToContinue(){
         await Promise.all([
-            this.page.waitForNavigation({waitUntil: 'networkidle'}),
+            this.page.waitForLoadState,
             this.page.getByRole("button", {name: "Continue"}).click()
         ])
     }

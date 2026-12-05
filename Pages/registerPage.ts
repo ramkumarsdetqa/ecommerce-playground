@@ -1,7 +1,12 @@
-import {Page} from '@playwright/test';
+import {Locator, Page} from '@playwright/test';
 export default class RegisterPage{
 
-    constructor(public page: Page){
+    readonly page : Page;
+    readonly agreeCheckBox: Locator 
+
+    constructor(page: Page){
+        this.page = page;
+        this.agreeCheckBox = page.locator('.form-check-input').nth(1);
 
     }
 
@@ -18,14 +23,17 @@ export default class RegisterPage{
     }
 
     async enterPassword(password: string){
-        await this.page.locator("#git remote add origin input-password").fill(password)
+        await this.page.locator("#input-password").fill(password)
     }
 
     async agreeTermsAndCondition(){
-         await this.page.locator("//input[@type='checkbox' and @name='agree']").check();
+       await this.agreeCheckBox.check();
     }
 
-    async clickContinue(){
-        await this.page.getByRole("button", {name: "Continue"}).click();
+    async clickToContinue(){
+        await Promise.all([
+            this.page.waitForNavigation({waitUntil: 'networkidle'}),
+            this.page.getByRole("button", {name: "Continue"}).click()
+        ])
     }
 }

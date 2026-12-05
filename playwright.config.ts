@@ -35,7 +35,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     baseURL:'https://ecommerce-playground.lambdatest.io/',
     trace: 'on',
-    headless: false,
+    headless: true,
     video: 'on-first-retry',
     screenshot: 'on',
     launchOptions : {slowMo: 500 }

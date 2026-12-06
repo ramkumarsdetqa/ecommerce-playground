@@ -8,5 +8,7 @@
     "allure": "^3.7.0",
     "allure-playwright": "^3.16.0"
   },
-  "scripts": {}
+  "scripts": {
+    "test": "npx playwright test"
+  }
 }

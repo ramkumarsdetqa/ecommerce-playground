@@ -28,6 +28,6 @@ export const test =  baseTest.extend<testFixtureExample, workerFixtureExample>({
         console.log("Before Executing Worker fixture 1")
         const workerFixture1 = "Worker Fixture 1 is executed"
         await use(workerFixture1)
-        console.log("After executing worker fixture 1");
+        console.log("After executing worker fixture 1"); //will execute at last
     }, {scope: "worker"}]
 })
